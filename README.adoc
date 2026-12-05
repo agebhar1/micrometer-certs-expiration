@@ -57,12 +57,12 @@ endif::[]
 
 See link:samples/spring-boot4/src/main/java/io/github/agebhar1/demo/micrometer/security/cert/DemoMicrometerCertsExpirationApplication.java[example] (Spring Boot 4).
 
-=== Quarkus 2/3
+=== Quarkus 3
 
 [source,java,indent=0]
 ----
 ifndef::env-github[]
-include::samples/quarkus/src/main/java/io/github/agebhar1/demo/micrometer/security/cert/X509CertificateExpirationMetricsProducer.java[tag=bean]
+include::samples/quarkus3/src/main/java/io/github/agebhar1/demo/micrometer/security/cert/X509CertificateExpirationMetricsProducer.java[tag=bean]
 endif::[]
 ifdef::env-github[]
     @Produces
