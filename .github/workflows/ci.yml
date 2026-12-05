@@ -1,6 +1,6 @@
 ---
 name: CI
-permissions: {}
+permissions: { }
 
 on: [ push ]
 
@@ -38,13 +38,17 @@ jobs:
           source "$HOME/.sdkman/bin/sdkman-init.sh"
           mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT
       - name: Verify with Maven
-        if: ${{ matrix.javaVersion >= 17 && matrix.javaVersion < 25 }}
+        if: ${{ matrix.javaVersion == 21 }}
         run: |
-          sed --in-place '/micronaut5/d' samples/pom.xml
           source "$HOME/.sdkman/bin/sdkman-init.sh"
-          mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT  # --projects -:micrometer-certs-expiration-samples-micronaut5 fails on GitHub
+          mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT --projects -:micrometer-certs-expiration-samples-micronaut5
       - name: Verify with Maven
-        if: ${{ matrix.javaVersion < 17 }}
+        if: ${{ matrix.javaVersion == 17 }}
         run: |
           source "$HOME/.sdkman/bin/sdkman-init.sh"
-          mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT --projects -:micrometer-certs-expiration-samples-spring-boot3,-:micrometer-certs-expiration-samples-spring-boot4,-:micrometer-certs-expiration-samples-micronaut4,-:micrometer-certs-expiration-samples-micronaut5,-:micrometer-certs-expiration-samples-quarkus3
+          mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT --projects -:micrometer-certs-expiration-samples-micronaut5,-:micrometer-certs-expiration-samples-quarkus4
+      - name: Verify with Maven
+        if: ${{ matrix.javaVersion == 11 }}
+        run: |
+          source "$HOME/.sdkman/bin/sdkman-init.sh"
+          mvn verify -Drevision=0.1.0 -Dchangelist=-SNAPSHOT --projects -:micrometer-certs-expiration-samples-spring-boot3,-:micrometer-certs-expiration-samples-spring-boot4,-:micrometer-certs-expiration-samples-micronaut4,-:micrometer-certs-expiration-samples-micronaut5,-:micrometer-certs-expiration-samples-quarkus3,-:micrometer-certs-expiration-samples-quarkus4
